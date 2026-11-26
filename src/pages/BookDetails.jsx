@@ -1,127 +1,106 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { SiteHeader } from "../components/SiteChrome";
-import { getBookById } from "../data/books";
-import { createCoverTheme, extractDominantCoverColor } from "../utils/coverTheme";
+import { fetchPublicDomainBook } from "../data/gutendex";
 
 export default function BookDetails() {
   const { id } = useParams();
-  const book = getBookById(id);
-  const [coverTheme, setCoverTheme] = useState(null);
+  const [bookState, setBookState] = useState({ id: null, book: null, status: "loading" });
+  const [spotlight, setSpotlight] = useState({ x: "50%", y: "50%" });
 
   useEffect(() => {
-    if (!book) {
-      return undefined;
-    }
-
-    let active = true;
-    extractDominantCoverColor(book.posterUrl)
-      .then((dominantColor) => {
-        if (active) {
-          setCoverTheme({
-            bookId: book.id,
-            theme: createCoverTheme(dominantColor, book.theme),
-          });
-        }
+    const controller = new AbortController();
+    fetchPublicDomainBook(id, controller.signal)
+      .then((result) => {
+        setBookState({ id, book: result, status: result ? "ready" : "missing" });
       })
       .catch((error) => {
-        if (active) {
-          console.error("Could not extract book-cover colors; using the mapped palette.", error);
-          setCoverTheme({ bookId: book.id, theme: book.theme });
+        if (error.name !== "AbortError") {
+          console.error(`Could not load book ${id} from Gutendex.`, error);
+          setBookState({ id, book: null, status: "error" });
         }
       });
+    return () => controller.abort();
+  }, [id]);
+  const status = bookState.id === id ? bookState.status : "loading";
+  const book = bookState.id === id ? bookState.book : null;
+  const updateSpotlight = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setSpotlight({
+      x: `${event.clientX - bounds.left}px`,
+      y: `${event.clientY - bounds.top}px`,
+    });
+  };
 
-    return () => {
-      active = false;
-    };
-  }, [book]);
-
-  if (!book) {
-    return <NotFound />;
+  if (status === "loading") {
+    return <PageMessage>Looking up this volume…</PageMessage>;
+  }
+  if (status === "missing") {
+    return <PageMessage>That title is not on our shelves yet.</PageMessage>;
+  }
+  if (status === "error") {
+    return <PageMessage>The book details could not be loaded.</PageMessage>;
   }
 
-  const theme = coverTheme?.bookId === book.id ? coverTheme.theme : book.theme;
-
   return (
-    <div
-      className="min-h-screen overflow-hidden bg-[var(--page-bg)] text-[var(--page-ink)]"
-      style={{
-        "--page-bg": theme.background,
-        "--page-panel": theme.panel,
-        "--page-ink": theme.ink,
-        "--page-muted": theme.muted,
-        "--page-accent": theme.accent,
-        "--page-accent-contrast": theme.accentContrast,
-        "--page-border": theme.border,
-        "--page-shadow": theme.shadow,
-      }}
-    >
+    <div className="min-h-screen bg-[var(--page-bg)] text-[var(--page-ink)]">
       <SiteHeader showAboutLink={false} />
-      <main>
-        <div className="mx-auto max-w-[1440px] px-5 pt-7 sm:px-8 lg:px-12">
-          <Link to="/" className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--page-muted)] transition hover:text-[var(--page-accent)]">
-            <ArrowLeft size={14} /> Back to the shelf
-          </Link>
-        </div>
-        <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24 lg:px-20 lg:py-20">
-          <motion.div
-            initial={{ opacity: 0, x: -36, rotate: -4 }}
-            animate={{ opacity: 1, x: 0, rotate: -2 }}
-            transition={{ duration: 0.7, type: "spring", stiffness: 85 }}
-            className="relative mx-auto w-full max-w-[25rem]"
+      <main className="mx-auto max-w-[1180px] px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
+        <Link to="/#library" className="eyebrow inline-flex items-center gap-2 hover:underline">
+          <ArrowLeft size={13} /> Back to the shelves
+        </Link>
+        <section className="mt-8 grid items-center gap-12 sm:mt-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div
+            className="book-detail-cover book-cover relative mx-auto w-full max-w-[23rem]"
+            onPointerMove={updateSpotlight}
+            style={{ "--x": spotlight.x, "--y": spotlight.y }}
           >
-            <div className="absolute -inset-4 rotate-6 rounded-[2.4rem] border border-[color:var(--page-border)]" />
-            <motion.img
-              whileHover={{ rotateY: 7, rotateX: -4, scale: 1.025 }}
-              transition={{ type: "spring", stiffness: 180, damping: 16 }}
+            <img src={book.posterUrl} alt={`Cover art for ${book.title}`} />
+            <img
               src={book.posterUrl}
-              alt={`Cover art for ${book.title}`}
-              className="relative aspect-[0.72] w-full rounded-[2rem] border-[10px] border-[var(--page-panel)] object-cover shadow-[0_35px_80px_-28px_var(--page-shadow)]"
-              style={{ transformStyle: "preserve-3d" }}
+              alt=""
+              aria-hidden="true"
+              className="book-cover-color pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.12 }}
-          >
-            <h1 className="max-w-3xl font-serif text-5xl font-black leading-[0.9] tracking-[-0.07em] sm:text-7xl">
+          </div>
+          <div>
+            <p className="eyebrow">{book.genre} / Project Gutenberg no. {book.id}</p>
+            <h1 className="mt-4 font-serif text-5xl font-black leading-[0.94] tracking-[-0.06em] sm:text-7xl">
               {book.title}
             </h1>
             <p className="mt-5 font-serif text-xl italic text-[var(--page-muted)]">by {book.author}</p>
-            <div className="my-8 flex flex-wrap gap-x-8 gap-y-3 border-y border-[color:var(--page-border)] py-4 font-mono text-[9px] uppercase tracking-[0.17em] text-[var(--page-muted)]">
-              <span>{book.genre}</span><span>{book.year}</span><span>{book.pages} pages</span>
+            <div className="my-7 flex flex-wrap gap-3 border-y border-[var(--page-border)] py-4 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--page-muted)]">
+              <span>{book.year}</span>
+              <span>{book.downloads?.toLocaleString()} reads</span>
+              <span>Public domain</span>
             </div>
-            <p className="max-w-2xl text-base leading-8 text-[var(--page-muted)] sm:text-lg">{book.description}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              {book.fullText ? (
-                <motion.div whileHover={{ scale: 1.04, rotate: -1 }} whileTap={{ scale: 0.97 }}>
-                  <Link to={`/read/${book.id}`} className="inline-flex items-center gap-3 rounded-full bg-[var(--page-ink)] px-7 py-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--page-bg)] shadow-lg transition-colors hover:bg-[var(--page-accent)] hover:text-[var(--page-accent-contrast)]">
-                    <BookOpen size={16} /> Read the book
-                  </Link>
-                </motion.div>
-              ) : (
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--page-muted)]">
-                  Full text unavailable
-                </p>
-              )}
-            </div>
-          </motion.div>
+            <p className="max-w-xl text-base leading-8 text-[var(--page-muted)]">
+              {book.description}
+            </p>
+            {book.fullText ? (
+              <Link to={`/read/${book.id}`} className="button-ink mt-8 inline-flex items-center gap-3">
+                <BookOpen size={16} /> Read the book
+              </Link>
+            ) : (
+              <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--page-muted)]">
+                Full text unavailable
+              </p>
+            )}
+          </div>
         </section>
       </main>
     </div>
   );
 }
 
-function NotFound() {
+function PageMessage({ children }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#fff9ed] px-6 text-center text-[#34164c]">
-      <h1 className="font-serif text-5xl font-black">This book wandered off.</h1>
-      <p className="mt-4 text-[#705977]">That title is not on our shelves yet.</p>
-      <Link to="/" className="mt-8 rounded-full bg-[#34164c] px-6 py-3 font-mono text-xs uppercase tracking-widest text-white">Return home</Link>
-    </div>
+    <main className="grid min-h-screen place-items-center bg-[var(--page-bg)] px-6 text-center text-[var(--page-ink)]">
+      <div>
+        <h1 className="font-serif text-3xl font-black">{children}</h1>
+        <Link to="/" className="eyebrow mt-6 inline-block underline">Back to the library</Link>
+      </div>
+    </main>
   );
 }

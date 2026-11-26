@@ -15,7 +15,7 @@ export function BrandLogo({ className = "" }) {
       <img
         src={logo}
         alt="AYUBOOKS"
-        className="h-[5.5rem] w-[5.5rem] object-contain sm:h-[6.25rem] sm:w-[6.25rem]"
+        className="h-12 w-12 object-contain sm:h-14 sm:w-14"
       />
     </Link>
   );
@@ -24,7 +24,7 @@ export function BrandLogo({ className = "" }) {
 export function SiteHeader({ showAboutLink = true }) {
   return (
     <header className="relative z-20 border-b border-[color:var(--page-border)] bg-[var(--page-bg)] backdrop-blur-xl">
-      <div className="mx-auto flex h-[5.5rem] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <div className="flex items-center gap-3">
           <BrandLogo />
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--page-muted)] sm:inline">

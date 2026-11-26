@@ -2,13 +2,15 @@ const startMarker = /\*{3}\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*
 const endMarker = /\*{3}\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[\s\S]*$/i;
 
 function extractBookBody(rawText) {
-  const text = rawText.replace(/\r\n?/g, "\n").replace(/\f/g, "\n");
-  const start = startMarker.exec(text);
-  if (!start) {
-    throw new Error("The book text is missing its Project Gutenberg start marker.");
+  let source = rawText;
+  if (/<(?:html|body|pre)[\s>]/i.test(rawText)) {
+    const document = new DOMParser().parseFromString(rawText, "text/html");
+    const preformatted = document.querySelector("pre");
+    source = (preformatted ?? document.body).textContent ?? "";
   }
-
-  const bodyStart = start.index + start[0].length;
+  const text = source.replace(/\r\n?/g, "\n").replace(/\f/g, "\n");
+  const start = startMarker.exec(text);
+  const bodyStart = start ? start.index + start[0].length : 0;
   const end = endMarker.exec(text.slice(bodyStart));
   const bodyEnd = end ? bodyStart + end.index : text.length;
   const body = text.slice(bodyStart, bodyEnd).trim();

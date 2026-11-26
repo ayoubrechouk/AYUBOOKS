@@ -37,11 +37,11 @@ function AnimatedRoutes() {
 
 function NotFound() {
   return (
-    <main className="grid min-h-screen place-items-center bg-[#fff9ed] px-6 text-center text-[#34164c]">
+    <main className="grid min-h-screen place-items-center bg-[var(--page-bg)] px-6 text-center text-[var(--page-ink)]">
       <div>
         <h1 className="font-serif text-5xl font-black">Lost between the pages?</h1>
-        <p className="mt-4 text-[#705977]">That corner of the library does not exist.</p>
-        <Link to="/" className="mt-8 inline-block rounded-full bg-[#34164c] px-6 py-3 font-mono text-xs uppercase tracking-widest text-white">Go home</Link>
+        <p className="mt-4 text-[var(--page-muted)]">That corner of the library does not exist.</p>
+        <Link to="/" className="button-ink mt-8 inline-block">Go home</Link>
       </div>
     </main>
   );
