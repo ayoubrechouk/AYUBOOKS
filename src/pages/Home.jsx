@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import BookCard from "../components/BookCard";
-import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { SiteHeader } from "../components/SiteChrome";
 import { fetchPublicDomainBooks, getFallbackBooks } from "../data/gutendex";
 
 const gatsbyFallback = {
@@ -15,7 +14,6 @@ const gatsbyFallback = {
 
 export default function Home() {
   const [catalog, setCatalog] = useState(() => ({
-    status: "ready",
     books: getFallbackBooks(),
     error: false,
   }));
@@ -28,18 +26,17 @@ export default function Home() {
     const controller = new AbortController();
     fetchPublicDomainBooks(controller.signal)
       .then((results) => {
-        setCatalog({ status: "ready", books: results, error: false });
+        setCatalog({ books: results, error: false });
       })
       .catch((error) => {
         if (error.name !== "AbortError") {
-          console.error("Could not load the Gutendex library.", error);
+          console.warn("Gutendex is unavailable; using the saved catalogue.", error);
           setCatalog((current) => ({ ...current, error: true }));
         }
       });
 
     return () => controller.abort();
   }, [attempt]);
-  const status = catalog.status;
   const currentBooks = catalog.books;
 
   const genres = useMemo(
@@ -64,34 +61,17 @@ export default function Home() {
       y: `${event.clientY - bounds.top}px`,
     });
   };
+  const retryCatalog = () => {
+    setCatalog((current) => ({ ...current, error: false }));
+    setAttempt((value) => value + 1);
+  };
 
   return (
     <div className="min-h-screen bg-[var(--page-bg)] text-[var(--page-ink)]">
       <SiteHeader />
       <main>
-        <section className="home-hero mx-auto grid max-w-[1440px] items-center gap-6 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:px-16">
-          <div className="relative z-10">
-            <p className="eyebrow mb-6">A public library for curious minds</p>
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65 }}
-              className="max-w-3xl font-serif text-[clamp(3.1rem,8vw,7.8rem)] font-black leading-[0.86] tracking-[-0.065em]"
-            >
-              Read beyond
-              <br />
-              the ordinary.
-            </motion.h1>
-            <p className="mt-7 max-w-md text-sm leading-7 text-[var(--page-muted)] sm:text-base">
-              Two hundred enduring works, gathered from the open shelves of Project Gutenberg.
-              Find a volume and settle in.
-            </p>
-            <a href="#library" className="button-ink mt-8 inline-flex items-center gap-3">
-              Explore the collection <ArrowDown size={14} />
-            </a>
-          </div>
-
-          <div className="hero-display relative mx-auto grid w-full max-w-[34rem] place-items-center py-9">
+        <section className="home-hero mx-auto grid max-w-[1440px] place-items-center px-5 py-5 sm:px-8 sm:py-8 lg:px-12">
+          <div className="hero-display relative grid w-full max-w-[34rem] place-items-center py-9">
             <div className="hero-orbit" aria-hidden="true" />
             <Link
               to={`/read/${gatsby.id}`}
@@ -109,14 +89,10 @@ export default function Home() {
                   <div className="hero-cover-title">
                     <span>F. Scott Fitzgerald</span>
                     <strong>The Great<br />Gatsby</strong>
-                    <i>1925 · A novel</i>
                   </div>
                 </div>
               </div>
             </Link>
-            <p className="hero-caption absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap">
-              Hover to inspect <span aria-hidden="true">·</span> Click to read
-            </p>
           </div>
         </section>
 
@@ -124,11 +100,9 @@ export default function Home() {
           <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
             <div className="mb-9 flex flex-col justify-between gap-6 border-b border-[var(--page-border)] pb-7 sm:flex-row sm:items-end">
               <div>
-                <p className="eyebrow">The collection / 001—200</p>
-                <h2 className="mt-3 font-serif text-4xl font-black tracking-[-0.045em] sm:text-5xl">
-                  The open shelves.
-                </h2>
-                <p className="mt-2 text-sm text-[var(--page-muted)]">Public-domain books, fetched live from Gutendex.</p>
+                <h1 className="font-serif text-4xl font-black tracking-[-0.045em] sm:text-5xl">
+                  Books
+                </h1>
               </div>
               <label className="relative block w-full max-w-sm">
                 <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--page-muted)]" />
@@ -136,78 +110,55 @@ export default function Home() {
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search title or author"
+                  placeholder="Search books"
                   aria-label="Search books"
                   className="search-field w-full py-3 pl-11 pr-5"
                 />
               </label>
             </div>
 
-            {status === "loading" && (
-              <p role="status" className="py-24 text-center font-serif text-lg text-[var(--page-muted)]">
-                Opening the library…
-              </p>
-            )}
-            {status === "error" && (
-              <div role="alert" className="py-20 text-center">
-                <p className="font-serif text-xl font-bold">The library could not be reached.</p>
-                <p className="mt-2 text-sm text-[var(--page-muted)]">Check your connection and try again.</p>
-                <button type="button" className="button-ink mt-6" onClick={() => setAttempt((value) => value + 1)}>
-                  Try again <ArrowRight size={14} />
-                </button>
-              </div>
-            )}
             {catalog.error && (
-              <div role="status" className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-[var(--page-border)] px-4 py-3 text-sm text-[var(--page-muted)]">
-                <span>The live catalogue is unavailable. Showing the saved public-domain collection.</span>
+              <div role="status" className="mb-6 flex items-center justify-between gap-3 border border-[var(--page-border)] px-4 py-3 text-sm text-[var(--page-muted)]">
+                <span>Offline catalogue</span>
                 <button
                   type="button"
                   className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] underline underline-offset-4"
-                  onClick={() => {
-                    setCatalog((current) => ({ ...current, error: false }));
-                    setAttempt((value) => value + 1);
-                  }}
+                  onClick={retryCatalog}
                 >
-                  Retry live catalogue
+                  Retry
                 </button>
               </div>
             )}
-            {status === "ready" && (
-              <>
-                <div className="mb-7 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                  {genres.map((genre) => (
-                    <button
-                      key={genre}
-                      type="button"
-                      onClick={() => setActiveGenre(genre)}
-                      aria-pressed={activeGenre === genre}
-                      className={`genre-pill shrink-0 ${activeGenre === genre ? "genre-pill-active" : ""}`}
-                    >
-                      {genre}
-                    </button>
-                  ))}
-                </div>
-                <div className="mb-5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--page-muted)]">
-                  <span>{filteredBooks.length} of {currentBooks.length} books</span>
-                  <span className="hidden sm:inline">Hover over a cover to reveal its color</span>
-                </div>
-                {filteredBooks.length ? (
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
-                    {filteredBooks.map((book, index) => (
-                      <BookCard key={book.id} book={book} index={index} />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="py-20 text-center font-serif text-xl text-[var(--page-muted)]">
-                    No matching books on these shelves.
-                  </div>
-                )}
-              </>
+            <div className="mb-7 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {genres.map((genre) => (
+                <button
+                  key={genre}
+                  type="button"
+                  onClick={() => setActiveGenre(genre)}
+                  aria-pressed={activeGenre === genre}
+                  className={`genre-pill shrink-0 ${activeGenre === genre ? "genre-pill-active" : ""}`}
+                >
+                  {genre}
+                </button>
+              ))}
+            </div>
+            {(query || activeGenre !== "All") && (
+              <p className="mb-4 text-sm text-[var(--page-muted)]">{filteredBooks.length} results</p>
+            )}
+            {filteredBooks.length ? (
+              <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
+                {filteredBooks.map((book, index) => (
+                  <BookCard key={book.id} book={book} index={index} />
+                ))}
+              </div>
+            ) : (
+              <div className="py-20 text-center font-serif text-xl text-[var(--page-muted)]">
+                No results.
+              </div>
             )}
           </div>
         </section>
       </main>
-      <SiteFooter />
     </div>
   );
 }

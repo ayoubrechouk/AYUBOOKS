@@ -1,4 +1,4 @@
-import fallbackData from "./booksFallback.json";
+import fallbackData from "./booksFallbackCatalog.json";
 
 const API_URL = "https://gutendex.com/books/";
 const BOOK_LIMIT = 200;
@@ -11,7 +11,24 @@ function requestSignal(signal) {
 }
 
 function getTextFormat(formats = {}) {
-  return Object.entries(formats).find(([mime]) => mime.startsWith("text/plain"))?.[1] ?? null;
+  const preferredFormats = [
+    "text/plain; charset=utf-8",
+    "text/plain; charset=us-ascii",
+    "text/plain",
+  ];
+
+  for (const preferred of preferredFormats) {
+    const format = Object.entries(formats).find(
+      ([mime, url]) => mime.toLowerCase() === preferred && isHttpUrl(url),
+    );
+    if (format) {
+      return format[1];
+    }
+  }
+
+  return Object.entries(formats).find(
+    ([mime, url]) => mime.toLowerCase().startsWith("text/plain;") && isHttpUrl(url),
+  )?.[1] ?? null;
 }
 
 function getGenre(subjects = []) {
@@ -29,9 +46,37 @@ function getGenre(subjects = []) {
   return genres.find(([, pattern]) => pattern.test(subjectText))?.[0] ?? "Classics";
 }
 
+function isHttpUrl(value) {
+  if (typeof value !== "string") {
+    return false;
+  }
+
+  try {
+    return ["http:", "https:"].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+}
+
+function getCoverUrls(book) {
+  const gutendexCover = book.formats?.["image/jpeg"];
+  const id = String(book.id ?? "");
+  const gutenbergCover = /^\d+$/.test(id)
+    ? `https://www.gutenberg.org/cache/epub/${id}/pg${id}.cover.medium.jpg`
+    : null;
+
+  return [...new Set([gutendexCover, book.posterUrl, gutenbergCover].filter(isHttpUrl))];
+}
+
 function normalizeBook(book) {
   const author = book.authors?.map(({ name }) => name).filter(Boolean).join(", ");
-  const fullTextUrl = book.fullText?.url ?? book.fullTextUrl ?? getTextFormat(book.formats);
+  const id = String(book.id ?? "");
+  const fullTextUrl =
+    getTextFormat(book.formats) ??
+    book.fullText?.url ??
+    book.fullTextUrl ??
+    (/^\d+$/.test(id) ? `https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt` : null);
+  const coverUrls = getCoverUrls(book);
 
   return {
     id: String(book.id),
@@ -42,10 +87,9 @@ function normalizeBook(book) {
       book.description ??
       book.summaries?.[0] ??
       `A public-domain work by ${author || book.author || "an unknown author"}.`,
-    posterUrl:
-      book.posterUrl ??
-      book.formats?.["image/jpeg"] ??
-      `https://www.gutenberg.org/cache/epub/${book.id}/pg${book.id}.cover.medium.jpg`,
+    posterUrl: coverUrls[0] ?? null,
+    coverUrls,
+    sampleText: book.sampleText ?? book.content ?? null,
     year: book.year ?? (book.authors?.[0]?.death_year
       ? `Author died ${book.authors[0].death_year}`
       : "Public domain"),
@@ -67,6 +111,54 @@ const fallbackBooks = fallbackData
 
 export function getFallbackBooks() {
   return fallbackBooks;
+}
+
+export async function fetchFallbackSampleText(id, signal) {
+  const bookId = String(id);
+  if (!fallbackBooks.some((book) => book.id === bookId)) {
+    return null;
+  }
+  if (signal?.aborted) {
+    throw signal.reason ?? new DOMException("The request was aborted.", "AbortError");
+  }
+
+  const { default: booksWithSamples } = await import("./booksFallback.json");
+  if (signal?.aborted) {
+    throw signal.reason ?? new DOMException("The request was aborted.", "AbortError");
+  }
+  return booksWithSamples.find((book) => book.id === bookId)?.sampleText ?? null;
+}
+
+export async function fetchBookText(url, signal) {
+  const encodedUrl = encodeURIComponent(url);
+  const isGutenbergUrl = new URL(url).hostname.endsWith("gutenberg.org");
+  const sources = [
+    ...(!isGutenbergUrl ? [url] : []),
+    `https://api.allorigins.win/raw?url=${encodedUrl}`,
+    `https://corsproxy.io/?url=${encodedUrl}`,
+  ];
+  const errors = [];
+
+  for (const source of sources) {
+    try {
+      const response = await fetch(source, { signal: requestSignal(signal) });
+      if (!response.ok) {
+        throw new Error(`Text source returned HTTP ${response.status}.`);
+      }
+      const text = await response.text();
+      if (!text.trim()) {
+        throw new Error("Text source returned an empty response.");
+      }
+      return text;
+    } catch (error) {
+      if (signal?.aborted) {
+        throw error;
+      }
+      errors.push(error);
+    }
+  }
+
+  throw new AggregateError(errors, "Could not load the book text from the available sources.");
 }
 
 async function fetchJson(url, signal) {

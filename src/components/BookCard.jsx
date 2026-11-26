@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function BookCard({ book, index = 0 }) {
   const [spotlight, setSpotlight] = useState({ x: "50%", y: "50%" });
+  const [coverSourceIndex, setCoverSourceIndex] = useState(0);
+  const [coverFailed, setCoverFailed] = useState(false);
+  const coverSources = book.coverUrls?.length ? book.coverUrls : [book.posterUrl].filter(Boolean);
+  const coverUrl = coverSources[coverSourceIndex];
+  const hasCover = Boolean(coverUrl) && !coverFailed;
 
   const updateSpotlight = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -12,6 +16,18 @@ export default function BookCard({ book, index = 0 }) {
       x: `${event.clientX - bounds.left}px`,
       y: `${event.clientY - bounds.top}px`,
     });
+  };
+
+  const resetSpotlight = () => {
+    setSpotlight({ x: "50%", y: "50%" });
+  };
+
+  const tryNextCover = () => {
+    if (coverSourceIndex + 1 < coverSources.length) {
+      setCoverSourceIndex((currentIndex) => currentIndex + 1);
+    } else {
+      setCoverFailed(true);
+    }
   };
 
   return (
@@ -30,37 +46,39 @@ export default function BookCard({ book, index = 0 }) {
       >
         <div
           onPointerMove={updateSpotlight}
-          className="book-cover relative aspect-[0.72] overflow-hidden border border-black/15 bg-white shadow-[0_16px_34px_-18px_rgba(0,0,0,0.45)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-18px_rgba(0,0,0,0.5)]"
-          style={{ "--x": spotlight.x, "--y": spotlight.y }}
+          onPointerLeave={resetSpotlight}
+          className="book-cover relative isolate aspect-[0.72] overflow-hidden border border-black/15 bg-white shadow-[0_16px_34px_-18px_rgba(0,0,0,0.45)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-18px_rgba(0,0,0,0.5)]"
+          style={{ "--mouse-x": spotlight.x, "--mouse-y": spotlight.y }}
         >
-          <img
-            src={book.posterUrl}
-            alt={`Cover art for ${book.title}`}
-            loading="lazy"
-            className="book-cover-muted absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
-          <img
-            src={book.posterUrl}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="book-cover-color pointer-events-none absolute inset-0 z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <span className="absolute left-3 top-3 z-30 border border-white/70 bg-black/75 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.15em] text-white">
-            {book.genre}
-          </span>
-          <div className="absolute inset-x-3 bottom-3 z-30 text-white sm:inset-x-4 sm:bottom-4">
-            <p className="mb-1 font-mono text-[8px] uppercase tracking-[0.18em] text-white/75">
-              {book.year}
-            </p>
+          {hasCover ? (
+            <>
+              <img
+                src={coverUrl}
+                alt={`Cover art for ${book.title}`}
+                loading="lazy"
+                onError={tryNextCover}
+                className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <img
+                src={coverUrl}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="book-cover-color pointer-events-none absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </>
+          ) : (
+            <div className="book-cover-fallback absolute inset-0 flex flex-col items-center justify-center px-5 text-center" aria-hidden="true">
+              <span>AYUBOOKS</span>
+              <strong>{book.title}</strong>
+              <small>{book.author}</small>
+            </div>
+          )}
+          <div className={`book-cover-copy pointer-events-none absolute inset-x-3 bottom-3 z-20 text-white sm:inset-x-4 sm:bottom-4 ${hasCover ? "" : "hidden"}`}>
             <h2 className="line-clamp-2 font-serif text-base font-bold leading-[1.05] sm:text-lg">
               {book.title}
             </h2>
-            <div className="mt-3 flex items-center justify-between border-t border-white/25 pt-2.5">
-              <span className="line-clamp-1 text-[9px] text-white/75">{book.author}</span>
-              <ArrowUpRight size={15} className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
+            <p className="mt-1 line-clamp-1 text-[10px] text-white/90">{book.author}</p>
           </div>
         </div>
       </Link>

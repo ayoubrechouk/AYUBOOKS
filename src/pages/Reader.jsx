@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowLeft as PreviousIcon, ArrowRight as NextIcon, Feather, Minus, Plus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { fetchPublicDomainBook } from "../data/gutendex";
+import {
+  fetchBookText,
+  fetchFallbackSampleText,
+  fetchPublicDomainBook,
+} from "../data/gutendex";
 import { paginateBookText } from "../utils/bookPages";
 
 export default function Reader() {
@@ -13,6 +17,8 @@ export default function Reader() {
     book: null,
     pages: [],
     status: "loading",
+    textSource: null,
+    textError: false,
   });
   const [pageIndex, setPageIndex] = useState(0);
   const [fontSize, setFontSize] = useState(19);
@@ -22,30 +28,114 @@ export default function Reader() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchPublicDomainBook(id, controller.signal)
-      .then(async (result) => {
-        if (!result?.fullText) {
-          setReadState({ id, attempt, book: result, pages: [], status: "unavailable" });
+    const loadBook = async () => {
+      let result = null;
+      let samplePages = [];
+      try {
+        const sampleTextRequest = fetchFallbackSampleText(id, controller.signal);
+        result = await fetchPublicDomainBook(id, controller.signal);
+        if (!result) {
+          setReadState({
+            id,
+            attempt,
+            book: null,
+            pages: [],
+            status: "unavailable",
+            textSource: null,
+            textError: false,
+          });
           return;
         }
-        const response = await fetch(result.fullText.url, { signal: controller.signal });
-        if (!response.ok) {
-          throw new Error(`The text server returned HTTP ${response.status}.`);
+
+        let sampleText = result.sampleText ?? null;
+        if (!sampleText) {
+          try {
+            sampleText = await sampleTextRequest;
+          } catch (error) {
+            if (controller.signal.aborted) {
+              throw error;
+            }
+            console.warn(`Could not load the saved excerpt for book ${id}.`, error);
+          }
         }
-        const text = await response.text();
+
+        if (sampleText) {
+          samplePages = paginateBookText(sampleText);
+          if (samplePages.length) {
+            setReadState({
+              id,
+              attempt,
+              book: result,
+              pages: samplePages,
+              status: "ready",
+              textSource: "sample",
+              textError: false,
+            });
+            setPageIndex(0);
+          }
+        }
+
+        if (!result.fullText) {
+          if (!samplePages.length) {
+            setReadState({
+              id,
+              attempt,
+              book: result,
+              pages: [],
+              status: "unavailable",
+              textSource: null,
+              textError: false,
+            });
+          }
+          return;
+        }
+
+        const text = await fetchBookText(result.fullText.url, controller.signal);
         const bookPages = paginateBookText(text);
         if (!bookPages.length) {
           throw new Error("The selected book has no readable pages.");
         }
-        setReadState({ id, attempt, book: result, pages: bookPages, status: "ready" });
+        setReadState({
+          id,
+          attempt,
+          book: result,
+          pages: bookPages,
+          status: "ready",
+          textSource: "full",
+          textError: false,
+        });
         setPageIndex(0);
-      })
-      .catch((error) => {
-        if (error.name !== "AbortError") {
-          console.error(`Could not load the full text for book ${id}.`, error);
-          setReadState({ id, attempt, book: null, pages: [], status: "error" });
+      } catch (error) {
+        if (controller.signal.aborted || error.name === "AbortError") {
+          return;
         }
-      });
+        if (samplePages.length && result) {
+          console.warn(`Could not load the full text for book ${id}; keeping the saved excerpt.`, error);
+          setReadState({
+            id,
+            attempt,
+            book: result,
+            pages: samplePages,
+            status: "ready",
+            textSource: "sample",
+            textError: true,
+          });
+          return;
+        }
+        console.error(`Could not load the full text for book ${id}.`, error);
+        setReadState({
+          id,
+          attempt,
+          book: result,
+          pages: [],
+          status: "error",
+          textSource: null,
+          textError: false,
+        });
+      }
+    };
+
+    loadBook();
 
     return () => controller.abort();
   }, [attempt, id]);
@@ -53,6 +143,8 @@ export default function Reader() {
   const status = isCurrentState ? readState.status : "loading";
   const book = isCurrentState ? readState.book : null;
   const pages = isCurrentState ? readState.pages : [];
+  const textSource = isCurrentState ? readState.textSource : null;
+  const textError = isCurrentState && readState.textError;
 
   useEffect(() => {
     const moveReadingPointer = (event) => {
@@ -127,6 +219,20 @@ export default function Reader() {
         )}
         {status === "ready" && (
           <>
+            {textSource === "sample" && (
+              <div role="status" className="mb-5 flex flex-wrap items-center justify-center gap-2 text-center text-sm text-[var(--page-muted)]">
+                <span>
+                  {textError
+                    ? "The full text is unavailable; showing the saved excerpt."
+                    : "Loading the full text; showing the saved excerpt."}
+                </span>
+                {textError && (
+                  <button type="button" onClick={retryLoading} className="font-mono text-[9px] font-bold uppercase underline underline-offset-4">
+                    Retry
+                  </button>
+                )}
+              </div>
+            )}
             <div className="paper-shadow mx-auto max-w-3xl">
               <article className="paper-page" aria-live="polite">
                 <p className="paper-running-title">{book.title}</p>
@@ -162,7 +268,7 @@ export default function Reader() {
               </button>
             </nav>
             <p className="mt-6 text-center font-mono text-[8px] uppercase tracking-[0.12em] text-[var(--page-muted)]">
-              Text courtesy of{" "}
+              {textSource === "sample" ? "Excerpt from " : "Text courtesy of "}
               <a href={book.fullText.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
                 Project Gutenberg
               </a>

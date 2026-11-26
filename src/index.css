@@ -137,15 +137,16 @@ h4,
 
 .book-cover-color {
   opacity: 0;
+  pointer-events: none;
   filter: none;
   -webkit-mask-image: radial-gradient(
-    circle 150px at var(--x, 50%) var(--y, 50%),
+    circle 150px at var(--mouse-x, 50%) var(--mouse-y, 50%),
     #000 0,
     #000 52%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    circle 150px at var(--x, 50%) var(--y, 50%),
+    circle 150px at var(--mouse-x, 50%) var(--mouse-y, 50%),
     #000 0,
     #000 52%,
     transparent 100%
@@ -157,6 +158,48 @@ h4,
 .book-cover:hover .book-cover-color,
 .book-cover:focus-within .book-cover-color {
   opacity: 1;
+}
+
+.book-cover > img:first-of-type {
+  filter: grayscale(100%);
+}
+
+.book-cover-fallback {
+  border: 8px double #171717;
+  background:
+    repeating-linear-gradient(45deg, #0000 0 12px, #17171710 13px, #0000 14px),
+    #f4f4f4;
+  color: #171717;
+  padding: 1.25rem;
+}
+
+.book-cover-fallback span,
+.book-cover-fallback small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.book-cover-fallback strong {
+  max-width: 100%;
+  margin: 1.5rem 0;
+  font-family: "Cinzel", "Libre Baskerville", Georgia, serif;
+  font-size: clamp(0.9rem, 4vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.book-cover-fallback small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.book-cover-copy {
+  text-shadow: 0 1px 5px #000;
 }
 
 .home-hero {
@@ -386,13 +429,20 @@ h4,
   position: relative;
   min-height: min(73vh, 880px);
   padding: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 9vw, 7rem);
-  border: 1px solid #d6d6d6;
-  background:
-    linear-gradient(90deg, transparent 0, transparent 11%, #88888833 11.1%, transparent 11.3%),
-    repeating-linear-gradient(180deg, #0000 0 31px, #77777714 32px, #0000 33px),
-    radial-gradient(ellipse at 40% 15%, #fff, #f1f1f1 95%);
+  border: 1px solid #ded9d1;
+  background: #faf8f5;
   color: #282828;
   transform-style: preserve-3d;
+}
+
+.paper-page::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(1.2rem, 4vw, 3.5rem);
+  border-left: 1px solid rgba(171, 100, 87, 0.36);
+  content: "";
+  pointer-events: none;
 }
 
 .paper-running-title {
@@ -412,7 +462,14 @@ h4,
   color: #303030;
   font-family: "Libre Baskerville", Georgia, serif;
   font-weight: 400;
-  line-height: 1.95;
+  line-height: 2rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2rem - 1px),
+    rgba(113, 132, 145, 0.2) calc(2rem - 1px),
+    rgba(113, 132, 145, 0.2) 2rem
+  );
   white-space: pre-line;
 }
 
@@ -512,13 +569,7 @@ h4,
   .paper-page {
     min-height: 70vh;
     padding: 2rem 1.5rem 3.5rem 2.2rem;
-    background:
-      repeating-linear-gradient(180deg, #0000 0 29px, #77777714 30px, #0000 31px),
-      radial-gradient(ellipse at 40% 15%, #fff, #f1f1f1 95%);
-  }
-
-  .paper-text {
-    line-height: 1.8;
+    background: #faf8f5;
   }
 
   .reader-pagination {
