@@ -372,12 +372,19 @@ function getFullTextSource(bookId) {
   };
 }
 
-export const books = [...legacyBooks, ...newBooks].map((book) => ({
-  ...book,
-  theme: genreThemes[book.genre] ?? genreThemes.Classics,
-  fullText: getFullTextSource(book.id),
-  posterUrl: `https://covers.openlibrary.org/b/id/${book.coverId}-L.jpg`,
-}));
+export const books = [...legacyBooks, ...newBooks].map((book) => {
+  const posterUrl = `/covers/${encodeURIComponent(book.id)}.jpg`;
+  const fallbackCoverUrl = `/covers/${encodeURIComponent(book.id)}.svg`;
+
+  return {
+    ...book,
+    theme: genreThemes[book.genre] ?? genreThemes.Classics,
+    fullText: getFullTextSource(book.id),
+    posterUrl,
+    fallbackCoverUrl,
+    coverUrls: [posterUrl, fallbackCoverUrl],
+  };
+});
 
 export const genres = ["All", ...new Set(books.map((book) => book.genre))];
 

@@ -1,4 +1,5 @@
 import fallbackData from "./booksFallbackCatalog.json";
+import { createBookCoverDataUrl } from "../utils/coverGenerator.js";
 
 const API_URL = "https://gutendex.com/books/";
 const BOOK_LIMIT = 200;
@@ -58,14 +59,27 @@ function isHttpUrl(value) {
   }
 }
 
-function getCoverUrls(book) {
-  const gutendexCover = book.formats?.["image/jpeg"];
+function getCoverUrls(book, author, genre) {
   const id = String(book.id ?? "");
-  const gutenbergCover = /^\d+$/.test(id)
-    ? `https://www.gutenberg.org/cache/epub/${id}/pg${id}.cover.medium.jpg`
-    : null;
+  const localJpeg = `/covers/${encodeURIComponent(id)}.jpg`;
+  const localCover = book.posterUrl?.startsWith("/covers/")
+    ? book.posterUrl
+    : localJpeg;
+  const localSvgFallback =
+    book.fallbackCoverUrl ??
+    book.coverUrls?.find((url) => url.startsWith("/covers/") && url.endsWith(".svg")) ??
+    `/covers/${encodeURIComponent(id)}.svg`;
+  const generatedFallback = createBookCoverDataUrl({ id, title: book.title, author, genre });
+  const localSources = [
+    localCover,
+    localSvgFallback,
+    ...(book.coverUrls ?? []).filter((url) =>
+      url.startsWith("/covers/") || url.startsWith("data:image/svg+xml,"),
+    ),
+    generatedFallback,
+  ];
 
-  return [...new Set([gutendexCover, book.posterUrl, gutenbergCover].filter(isHttpUrl))];
+  return [...new Set(localSources)];
 }
 
 function normalizeBook(book) {
@@ -76,13 +90,15 @@ function normalizeBook(book) {
     book.fullText?.url ??
     book.fullTextUrl ??
     (/^\d+$/.test(id) ? `https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt` : null);
-  const coverUrls = getCoverUrls(book);
+  const normalizedAuthor = author || book.author || "Unknown author";
+  const normalizedGenre = book.category ?? book.genre ?? getGenre(book.subjects);
+  const coverUrls = getCoverUrls(book, normalizedAuthor, normalizedGenre);
 
   return {
     id: String(book.id),
     title: book.title,
-    author: author || book.author || "Unknown author",
-    genre: book.category ?? book.genre ?? getGenre(book.subjects),
+    author: normalizedAuthor,
+    genre: normalizedGenre,
     description:
       book.description ??
       book.summaries?.[0] ??

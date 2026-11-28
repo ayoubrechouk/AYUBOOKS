@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="580" viewBox="0 0 400 580">
+<rect width="400" height="580" fill="#704134"/>
+<path d="M18 18H382V562H18zM29 29H371V551H29z" fill="none" stroke="#e5c27c" stroke-width="2"/>
+<path d="M38 43h324M38 537h324" fill="none" stroke="#e5c27c" stroke-width="1"/>
+<path d="M45 51l9 9-9 9-9-9zM355 51l9 9-9 9-9-9zM45 511l9 9-9 9-9-9zM355 511l9 9-9 9-9-9z" fill="#e5c27c"/>
+<text x="200" y="91" fill="#f7e9d0" font-family="Georgia,serif" font-size="16" letter-spacing="5" text-anchor="middle">AYUBOOKS</text>
+<path d="M92 113h216M115 121h170" fill="none" stroke="#e5c27c" stroke-width="1"/>
+<path d="M200 135l10 34 31-18-18 31 34 10-34 10 18 31-31-18-10 34-10-34-31 18 18-31-34-10 34-10-18-31 31 18z" fill="none" stroke="#e5c27c" stroke-width="2"/>
+<circle cx="200" cy="205" r="119" fill="#563128" stroke="#e5c27c" stroke-width="2"/>
+<circle cx="200" cy="205" r="88" fill="#704134" stroke="#e5c27c" stroke-width="1"/>
+<g fill="none" stroke="#e5c27c" stroke-width="1.5"><path d="M261.0 205.0L319.0 205.0"/><path d="M284.0 227.5L314.9 235.8"/><path d="M252.8 235.5L303.1 264.5"/><path d="M261.5 266.5L284.1 289.1"/><path d="M230.5 257.8L259.5 308.1"/><path d="M222.5 289.0L230.8 319.9"/><path d="M200.0 266.0L200.0 324.0"/><path d="M177.5 289.0L169.2 319.9"/><path d="M169.5 257.8L140.5 308.1"/><path d="M138.5 266.5L115.9 289.1"/><path d="M147.2 235.5L96.9 264.5"/><path d="M116.0 227.5L85.1 235.8"/><path d="M139.0 205.0L81.0 205.0"/><path d="M116.0 182.5L85.1 174.2"/><path d="M147.2 174.5L96.9 145.5"/><path d="M138.5 143.5L115.9 120.9"/><path d="M169.5 152.2L140.5 101.9"/><path d="M177.5 121.0L169.2 90.1"/><path d="M200.0 144.0L200.0 86.0"/><path d="M222.5 121.0L230.8 90.1"/><path d="M230.5 152.2L259.5 101.9"/><path d="M261.5 143.5L284.1 120.9"/><path d="M252.8 174.5L303.1 145.5"/><path d="M284.0 182.5L314.9 174.2"/></g>
+<circle cx="200" cy="205" r="48" fill="#563128" stroke="#e5c27c" stroke-width="2"/>
+<path d="M200 169l9 25 25 11-25 9-9 25-9-25-25-9 25-11z" fill="#e5c27c"/>
+<circle cx="200" cy="205" r="8" fill="#f7e9d0"/>
+<path d="M112 300h176M132 307h136" fill="none" stroke="#e5c27c" stroke-width="1"/>
+<text fill="#f7e9d0" font-family="Georgia,'Times New Roman',serif" font-size="35" font-weight="bold" letter-spacing="1.5" text-anchor="middle"><tspan x="200" y="365">DON QUIXOTE</tspan></text>
+<path d="M95 455h210" fill="none" stroke="#e5c27c" stroke-width="1"/>
+<text x="200" y="483" fill="#e5c27c" font-family="Georgia,serif" font-size="13" letter-spacing="2.5" text-anchor="middle">Miguel de Cervantes</text>
+<text x="200" y="520" fill="#f7e9d0" font-family="Georgia,serif" font-size="10" letter-spacing="3" text-anchor="middle">ADVENTURE</text>
+</svg>

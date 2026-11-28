@@ -1,12 +1,21 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { createBookCoverDataUrl } from "../utils/coverGenerator.js";
 
 export default function BookCard({ book, index = 0 }) {
   const [spotlight, setSpotlight] = useState({ x: "50%", y: "50%" });
   const [coverSourceIndex, setCoverSourceIndex] = useState(0);
   const [coverFailed, setCoverFailed] = useState(false);
-  const coverSources = book.coverUrls?.length ? book.coverUrls : [book.posterUrl].filter(Boolean);
+  const isLocalCover = (source) =>
+    typeof source === "string" &&
+    (source.startsWith("/covers/") || source.startsWith("data:image/svg+xml,"));
+  const coverSources = [...new Set([
+    ...(book.posterUrl && isLocalCover(book.posterUrl) ? [book.posterUrl] : []),
+    ...(book.coverUrls ?? []).filter(isLocalCover),
+    ...(isLocalCover(book.fallbackCoverUrl) ? [book.fallbackCoverUrl] : []),
+    createBookCoverDataUrl(book),
+  ])];
   const coverUrl = coverSources[coverSourceIndex];
   const hasCover = Boolean(coverUrl) && !coverFailed;
 

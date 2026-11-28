@@ -1,0 +1,987 @@
+{
+  "11": {
+    "file": "/covers/11.jpg",
+    "bytes": 48898,
+    "source": "openlibrary:10527843"
+  },
+  "16": {
+    "file": "/covers/16.jpg",
+    "bytes": 41662,
+    "source": "openlibrary:2977086"
+  },
+  "18": {
+    "file": "/covers/18.jpg",
+    "bytes": 46675,
+    "source": "openlibrary:15188050"
+  },
+  "20": {
+    "file": "/covers/20.jpg",
+    "bytes": 25894,
+    "source": "openlibrary:5992814"
+  },
+  "23": {
+    "file": "/covers/23.jpg",
+    "bytes": 8776,
+    "source": "openlibrary:8247724"
+  },
+  "32": {
+    "file": "/covers/32.jpg",
+    "bytes": 29430,
+    "source": "openlibrary:448130"
+  },
+  "33": {
+    "file": "/covers/33.jpg",
+    "bytes": 22877,
+    "source": "openlibrary:5654516"
+  },
+  "35": {
+    "file": "/covers/35.jpg",
+    "bytes": 48826,
+    "source": "openlibrary:9009316"
+  },
+  "36": {
+    "file": "/covers/36.jpg",
+    "bytes": 52969,
+    "source": "openlibrary:36314"
+  },
+  "41": {
+    "file": "/covers/41.jpg",
+    "bytes": 53184,
+    "source": "openlibrary:8243083"
+  },
+  "43": {
+    "file": "/covers/43.jpg",
+    "bytes": 13569,
+    "source": "openlibrary:295773"
+  },
+  "45": {
+    "file": "/covers/45.jpg",
+    "bytes": 43534,
+    "source": "openlibrary:14641084"
+  },
+  "46": {
+    "file": "/covers/46.jpg",
+    "bytes": 32940,
+    "source": "openlibrary:12875748"
+  },
+  "55": {
+    "file": "/covers/55.jpg",
+    "bytes": 52552,
+    "source": "openlibrary:552443"
+  },
+  "60": {
+    "file": "/covers/60.jpg",
+    "bytes": 21715,
+    "source": "openlibrary:479102"
+  },
+  "61": {
+    "file": "/covers/61.jpg",
+    "bytes": 28222,
+    "source": "openlibrary:14837538"
+  },
+  "73": {
+    "file": "/covers/73.jpg",
+    "bytes": 53752,
+    "source": "openlibrary:8236915"
+  },
+  "74": {
+    "file": "/covers/74.jpg",
+    "bytes": 46888,
+    "source": "openlibrary:12043351"
+  },
+  "76": {
+    "file": "/covers/76.jpg",
+    "bytes": 61462,
+    "source": "openlibrary:8157718"
+  },
+  "82": {
+    "file": "/covers/82.jpg",
+    "bytes": 47524,
+    "source": "openlibrary:314235"
+  },
+  "83": {
+    "file": "/covers/83.jpg",
+    "bytes": 18464,
+    "source": "openlibrary:10209170"
+  },
+  "84": {
+    "file": "/covers/84.jpg",
+    "bytes": 40652,
+    "source": "openlibrary:12356249"
+  },
+  "98": {
+    "file": "/covers/98.jpg",
+    "bytes": 67048,
+    "source": "openlibrary:13301713"
+  },
+  "100": {
+    "file": "/covers/100.jpg",
+    "bytes": 26945,
+    "source": "openlibrary:10965199"
+  },
+  "101": {
+    "file": "/covers/101.jpg",
+    "bytes": 55973,
+    "source": "openlibrary:8081288"
+  },
+  "103": {
+    "file": "/covers/103.jpg",
+    "bytes": 38178,
+    "source": "openlibrary:11531296"
+  },
+  "105": {
+    "file": "/covers/105.jpg",
+    "bytes": 26990,
+    "source": "openlibrary:12824691"
+  },
+  "113": {
+    "file": "/covers/113.jpg",
+    "bytes": 62625,
+    "source": "openlibrary:12622062"
+  },
+  "120": {
+    "file": "/covers/120.jpg",
+    "bytes": 57060,
+    "source": "openlibrary:13859660"
+  },
+  "121": {
+    "file": "/covers/121.jpg",
+    "bytes": 46489,
+    "source": "openlibrary:12567961"
+  },
+  "128": {
+    "file": "/covers/128.jpg",
+    "bytes": 38902,
+    "source": "openlibrary:9033771"
+  },
+  "132": {
+    "file": "/covers/132.jpg",
+    "bytes": 4203,
+    "source": "openlibrary:4849549"
+  },
+  "135": {
+    "file": "/covers/135.jpg",
+    "bytes": 75243,
+    "source": "openlibrary:12721865"
+  },
+  "145": {
+    "file": "/covers/145.jpg",
+    "bytes": 47142,
+    "source": "openlibrary:252882"
+  },
+  "146": {
+    "file": "/covers/146.jpg",
+    "bytes": 40129,
+    "source": "openlibrary:2328315"
+  },
+  "155": {
+    "file": "/covers/155.jpg",
+    "bytes": 44521,
+    "source": "openlibrary:8237041"
+  },
+  "158": {
+    "file": "/covers/158.jpg",
+    "bytes": 87583,
+    "source": "openlibrary:9278312"
+  },
+  "160": {
+    "file": "/covers/160.jpg",
+    "bytes": 74087,
+    "source": "openlibrary:8750241"
+  },
+  "161": {
+    "file": "/covers/161.jpg",
+    "bytes": 65466,
+    "source": "openlibrary:9278292"
+  },
+  "174": {
+    "file": "/covers/174.jpg",
+    "bytes": 38498,
+    "source": "openlibrary:14314858"
+  },
+  "175": {
+    "file": "/covers/175.jpg",
+    "bytes": 60601,
+    "source": "openlibrary:14703470"
+  },
+  "203": {
+    "file": "/covers/203.jpg",
+    "bytes": 58583,
+    "source": "openlibrary:12728198"
+  },
+  "205": {
+    "file": "/covers/205.jpg",
+    "bytes": 59843,
+    "source": "openlibrary:11248037"
+  },
+  "209": {
+    "file": "/covers/209.jpg",
+    "bytes": 34354,
+    "source": "openlibrary:181493"
+  },
+  "215": {
+    "file": "/covers/215.jpg",
+    "bytes": 37503,
+    "source": "openlibrary:12393037"
+  },
+  "236": {
+    "file": "/covers/236.jpg",
+    "bytes": 18876,
+    "source": "openlibrary:3344204"
+  },
+  "244": {
+    "file": "/covers/244.jpg",
+    "bytes": 36913,
+    "source": "openlibrary:13405534"
+  },
+  "271": {
+    "file": "/covers/271.jpg",
+    "bytes": 5744,
+    "source": "openlibrary:5007492"
+  },
+  "284": {
+    "file": "/covers/284.jpg",
+    "bytes": 41043,
+    "source": "openlibrary:9329539"
+  },
+  "289": {
+    "file": "/covers/289.jpg",
+    "bytes": 47991,
+    "source": "openlibrary:13335427"
+  },
+  "345": {
+    "file": "/covers/345.jpg",
+    "bytes": 32584,
+    "source": "openlibrary:12216503"
+  },
+  "408": {
+    "file": "/covers/408.jpg",
+    "bytes": 27007,
+    "source": "openlibrary:6564090"
+  },
+  "514": {
+    "file": "/covers/514.jpg",
+    "bytes": 65200,
+    "source": "openlibrary:8775559"
+  },
+  "521": {
+    "file": "/covers/521.jpg",
+    "bytes": 47055,
+    "source": "openlibrary:368541"
+  },
+  "580": {
+    "file": "/covers/580.jpg",
+    "bytes": 49194,
+    "source": "openlibrary:13130696"
+  },
+  "730": {
+    "file": "/covers/730.jpg",
+    "bytes": 38367,
+    "source": "openlibrary:13300802"
+  },
+  "766": {
+    "file": "/covers/766.jpg",
+    "bytes": 44843,
+    "source": "openlibrary:1048892"
+  },
+  "768": {
+    "file": "/covers/768.jpg",
+    "bytes": 31460,
+    "source": "openlibrary:12818862"
+  },
+  "829": {
+    "file": "/covers/829.jpg",
+    "bytes": 43538,
+    "source": "openlibrary:12717083"
+  },
+  "844": {
+    "file": "/covers/844.jpg",
+    "bytes": 22370,
+    "source": "openlibrary:1260453"
+  },
+  "863": {
+    "file": "/covers/863.jpg",
+    "bytes": 48412,
+    "source": "openlibrary:13699667"
+  },
+  "910": {
+    "file": "/covers/910.jpg",
+    "bytes": 65500,
+    "source": "openlibrary:8236920"
+  },
+  "996": {
+    "file": "/covers/996.jpg",
+    "bytes": 49053,
+    "source": "openlibrary:11510587"
+  },
+  "1023": {
+    "file": "/covers/1023.jpg",
+    "bytes": 70674,
+    "source": "openlibrary:9279273"
+  },
+  "1184": {
+    "file": "/covers/1184.jpg",
+    "bytes": 24634,
+    "source": "openlibrary:15267475"
+  },
+  "1232": {
+    "file": "/covers/1232.jpg",
+    "bytes": 36260,
+    "source": "openlibrary:12726168"
+  },
+  "1260": {
+    "file": "/covers/1260.jpg",
+    "bytes": 55293,
+    "source": "openlibrary:8235363"
+  },
+  "1268": {
+    "file": "/covers/1268.jpg",
+    "bytes": 35656,
+    "source": "openlibrary:7883120"
+  },
+  "1322": {
+    "file": "/covers/1322.jpg",
+    "bytes": 55928,
+    "source": "openlibrary:9000447"
+  },
+  "1342": {
+    "file": "/covers/1342.jpg",
+    "bytes": 35195,
+    "source": "openlibrary:14348537"
+  },
+  "1400": {
+    "file": "/covers/1400.jpg",
+    "bytes": 45363,
+    "source": "openlibrary:13322313"
+  },
+  "1497": {
+    "file": "/covers/1497.jpg",
+    "bytes": 29953,
+    "source": "openlibrary:14372887"
+  },
+  "1524": {
+    "file": "/covers/1524.jpg",
+    "bytes": 45373,
+    "source": "openlibrary:8281954"
+  },
+  "1531": {
+    "file": "/covers/1531.jpg",
+    "bytes": 59622,
+    "source": "openlibrary:7165018"
+  },
+  "1532": {
+    "file": "/covers/1532.jpg",
+    "bytes": 58914,
+    "source": "openlibrary:7420452"
+  },
+  "1533": {
+    "file": "/covers/1533.jpg",
+    "bytes": 18544,
+    "source": "openlibrary:872432"
+  },
+  "1661": {
+    "file": "/covers/1661.jpg",
+    "bytes": 27588,
+    "source": "openlibrary:6717853"
+  },
+  "1837": {
+    "file": "/covers/1837.jpg",
+    "bytes": 48600,
+    "source": "openlibrary:8221267"
+  },
+  "1874": {
+    "file": "/covers/1874.jpg",
+    "bytes": 63884,
+    "source": "openlibrary:13241123"
+  },
+  "1952": {
+    "file": "/covers/1952.jpg",
+    "bytes": 21140,
+    "source": "openlibrary:652029"
+  },
+  "2097": {
+    "file": "/covers/2097.jpg",
+    "bytes": 43735,
+    "source": "openlibrary:9247987"
+  },
+  "2199": {
+    "file": "/covers/2199.jpg",
+    "bytes": 60492,
+    "source": "openlibrary:14546467"
+  },
+  "2383": {
+    "file": "/covers/2383.jpg",
+    "bytes": 20725,
+    "source": "openlibrary:5767180"
+  },
+  "2554": {
+    "file": "/covers/2554.jpg",
+    "bytes": 40334,
+    "source": "openlibrary:15183762"
+  },
+  "2591": {
+    "file": "/covers/2591.jpg",
+    "bytes": 44609,
+    "source": "openlibrary:10201896"
+  },
+  "2600": {
+    "file": "/covers/2600.jpg",
+    "bytes": 62346,
+    "source": "openlibrary:12621906"
+  },
+  "2610": {
+    "file": "/covers/2610.jpg",
+    "bytes": 40963,
+    "source": "openlibrary:8015311"
+  },
+  "2701": {
+    "file": "/covers/2701.jpg",
+    "bytes": 46236,
+    "source": "openlibrary:15018616"
+  },
+  "2814": {
+    "file": "/covers/2814.jpg",
+    "bytes": 42332,
+    "source": "openlibrary:8216412"
+  },
+  "3070": {
+    "file": "/covers/3070.jpg",
+    "bytes": 79723,
+    "source": "openlibrary:8063264"
+  },
+  "3526": {
+    "file": "/covers/3526.jpg",
+    "bytes": 25752,
+    "source": "openlibrary:11271431"
+  },
+  "4300": {
+    "file": "/covers/4300.jpg",
+    "bytes": 41538,
+    "source": "openlibrary:13136548"
+  },
+  "5230": {
+    "file": "/covers/5230.jpg",
+    "bytes": 20140,
+    "source": "openlibrary:6419199"
+  },
+  "8800": {
+    "file": "/covers/8800.jpg",
+    "bytes": 28185,
+    "source": "openlibrary:120732"
+  },
+  "12242": {
+    "file": "/covers/12242.jpg",
+    "bytes": 8662,
+    "source": "openlibrary:5568135"
+  },
+  "27681": {
+    "file": "/covers/27681.jpg",
+    "bytes": 59071,
+    "source": "openlibrary:8236937"
+  },
+  "64317": {
+    "file": "/covers/64317.jpg",
+    "bytes": 23614,
+    "source": "openlibrary:10590366"
+  },
+  "ayu-002": {
+    "file": "/covers/ayu-002.jpg",
+    "bytes": 25417,
+    "source": "openlibrary:9681801"
+  },
+  "ayu-003": {
+    "file": "/covers/ayu-003.jpg",
+    "bytes": 57929,
+    "source": "openlibrary:11481354"
+  },
+  "ayu-001": {
+    "file": "/covers/ayu-001.jpg",
+    "bytes": 41182,
+    "source": "openlibrary:6889547"
+  },
+  "ayu-006": {
+    "file": "/covers/ayu-006.jpg",
+    "bytes": 42614,
+    "source": "openlibrary:15070895"
+  },
+  "ayu-004": {
+    "file": "/covers/ayu-004.jpg",
+    "bytes": 39002,
+    "source": "openlibrary:211529"
+  },
+  "ayu-005": {
+    "file": "/covers/ayu-005.jpg",
+    "bytes": 73438,
+    "source": "openlibrary:10541663"
+  },
+  "ayu-007": {
+    "file": "/covers/ayu-007.jpg",
+    "bytes": 35195,
+    "source": "openlibrary:14348537"
+  },
+  "ayu-010": {
+    "file": "/covers/ayu-010.jpg",
+    "bytes": 76349,
+    "source": "openlibrary:15266215"
+  },
+  "ayu-009": {
+    "file": "/covers/ayu-009.jpg",
+    "bytes": 31460,
+    "source": "openlibrary:12818862"
+  },
+  "ayu-008": {
+    "file": "/covers/ayu-008.jpg",
+    "bytes": 55293,
+    "source": "openlibrary:8235363"
+  },
+  "ayu-011": {
+    "file": "/covers/ayu-011.jpg",
+    "bytes": 32584,
+    "source": "openlibrary:12216503"
+  },
+  "ayu-012": {
+    "file": "/covers/ayu-012.jpg",
+    "bytes": 38498,
+    "source": "openlibrary:14314858"
+  },
+  "ayu-013": {
+    "file": "/covers/ayu-013.jpg",
+    "bytes": 23614,
+    "source": "openlibrary:10590366"
+  },
+  "ayu-014": {
+    "file": "/covers/ayu-014.jpg",
+    "bytes": 72233,
+    "source": "openlibrary:14351077"
+  },
+  "ayu-016": {
+    "file": "/covers/ayu-016.jpg",
+    "bytes": 40597,
+    "source": "openlibrary:8231823"
+  },
+  "ayu-017": {
+    "file": "/covers/ayu-017.jpg",
+    "bytes": 65136,
+    "source": "openlibrary:12993656"
+  },
+  "ayu-015": {
+    "file": "/covers/ayu-015.jpg",
+    "bytes": 78693,
+    "source": "openlibrary:9273490"
+  },
+  "ayu-018": {
+    "file": "/covers/ayu-018.jpg",
+    "bytes": 45871,
+    "source": "openlibrary:11261770"
+  },
+  "ayu-019": {
+    "file": "/covers/ayu-019.jpg",
+    "bytes": 30204,
+    "source": "openlibrary:8684447"
+  },
+  "ayu-020": {
+    "file": "/covers/ayu-020.jpg",
+    "bytes": 22681,
+    "source": "openlibrary:463307"
+  },
+  "ayu-021": {
+    "file": "/covers/ayu-021.jpg",
+    "bytes": 40334,
+    "source": "openlibrary:15183762"
+  },
+  "ayu-022": {
+    "file": "/covers/ayu-022.jpg",
+    "bytes": 51252,
+    "source": "openlibrary:11263774"
+  },
+  "ayu-023": {
+    "file": "/covers/ayu-023.jpg",
+    "bytes": 62346,
+    "source": "openlibrary:12621906"
+  },
+  "ayu-024": {
+    "file": "/covers/ayu-024.jpg",
+    "bytes": 70962,
+    "source": "openlibrary:12327215"
+  },
+  "ayu-025": {
+    "file": "/covers/ayu-025.jpg",
+    "bytes": 50629,
+    "source": "openlibrary:13846974"
+  },
+  "ayu-026": {
+    "file": "/covers/ayu-026.jpg",
+    "bytes": 74831,
+    "source": "openlibrary:14937760"
+  },
+  "ayu-027": {
+    "file": "/covers/ayu-027.jpg",
+    "bytes": 75243,
+    "source": "openlibrary:12721865"
+  },
+  "ayu-028": {
+    "file": "/covers/ayu-028.jpg",
+    "bytes": 27588,
+    "source": "openlibrary:6717853"
+  },
+  "ayu-029": {
+    "file": "/covers/ayu-029.jpg",
+    "bytes": 48826,
+    "source": "openlibrary:9009316"
+  },
+  "ayu-032": {
+    "file": "/covers/ayu-032.jpg",
+    "bytes": 37706,
+    "source": "openlibrary:14627509"
+  },
+  "ayu-031": {
+    "file": "/covers/ayu-031.jpg",
+    "bytes": 61378,
+    "source": "openlibrary:10817535"
+  },
+  "ayu-030": {
+    "file": "/covers/ayu-030.jpg",
+    "bytes": 52969,
+    "source": "openlibrary:36314"
+  },
+  "ayu-033": {
+    "file": "/covers/ayu-033.jpg",
+    "bytes": 30384,
+    "source": "openlibrary:13578797"
+  },
+  "ayu-034": {
+    "file": "/covers/ayu-034.jpg",
+    "bytes": 28029,
+    "source": "openlibrary:15075893"
+  },
+  "ayu-036": {
+    "file": "/covers/ayu-036.jpg",
+    "bytes": 4203,
+    "source": "openlibrary:4849549"
+  },
+  "ayu-035": {
+    "file": "/covers/ayu-035.jpg",
+    "bytes": 30771,
+    "source": "openlibrary:6562535"
+  },
+  "ayu-037": {
+    "file": "/covers/ayu-037.jpg",
+    "bytes": 40472,
+    "source": "openlibrary:14377522"
+  },
+  "ayu-038": {
+    "file": "/covers/ayu-038.jpg",
+    "bytes": 48055,
+    "source": "openlibrary:12593945"
+  },
+  "ayu-039": {
+    "file": "/covers/ayu-039.jpg",
+    "bytes": 36260,
+    "source": "openlibrary:12726168"
+  },
+  "ayu-040": {
+    "file": "/covers/ayu-040.jpg",
+    "bytes": 31236,
+    "source": "openlibrary:111360"
+  },
+  "ayu-042": {
+    "file": "/covers/ayu-042.jpg",
+    "bytes": 28222,
+    "source": "openlibrary:14837538"
+  },
+  "ayu-041": {
+    "file": "/covers/ayu-041.jpg",
+    "bytes": 30642,
+    "source": "openlibrary:12726570"
+  },
+  "ayu-044": {
+    "file": "/covers/ayu-044.jpg",
+    "bytes": 30293,
+    "source": "openlibrary:6559057"
+  },
+  "ayu-045": {
+    "file": "/covers/ayu-045.jpg",
+    "bytes": 37503,
+    "source": "openlibrary:12393037"
+  },
+  "ayu-043": {
+    "file": "/covers/ayu-043.jpg",
+    "bytes": 59843,
+    "source": "openlibrary:11248037"
+  },
+  "ayu-046": {
+    "file": "/covers/ayu-046.jpg",
+    "bytes": 62625,
+    "source": "openlibrary:12622062"
+  },
+  "ayu-048": {
+    "file": "/covers/ayu-048.jpg",
+    "bytes": 67048,
+    "source": "openlibrary:13301713"
+  },
+  "ayu-047": {
+    "file": "/covers/ayu-047.jpg",
+    "bytes": 65200,
+    "source": "openlibrary:8775559"
+  },
+  "ayu-049": {
+    "file": "/covers/ayu-049.jpg",
+    "bytes": 45363,
+    "source": "openlibrary:13322313"
+  },
+  "ayu-051": {
+    "file": "/covers/ayu-051.jpg",
+    "bytes": 49400,
+    "source": "openlibrary:12621988"
+  },
+  "ayu-050": {
+    "file": "/covers/ayu-050.jpg",
+    "bytes": 43609,
+    "source": "openlibrary:12474938"
+  },
+  "ayu-054": {
+    "file": "/covers/ayu-054.jpg",
+    "bytes": 36913,
+    "source": "openlibrary:13405534"
+  },
+  "ayu-052": {
+    "file": "/covers/ayu-052.jpg",
+    "bytes": 28185,
+    "source": "openlibrary:120732"
+  },
+  "ayu-053": {
+    "file": "/covers/ayu-053.jpg",
+    "bytes": 35601,
+    "source": "openlibrary:11263527"
+  },
+  "ayu-056": {
+    "file": "/covers/ayu-056.jpg",
+    "bytes": 38178,
+    "source": "openlibrary:11531296"
+  },
+  "ayu-055": {
+    "file": "/covers/ayu-055.jpg",
+    "bytes": 52552,
+    "source": "openlibrary:552443"
+  },
+  "ayu-057": {
+    "file": "/covers/ayu-057.jpg",
+    "bytes": 38498,
+    "source": "openlibrary:14314858"
+  },
+  "ayu-059": {
+    "file": "/covers/ayu-059.jpg",
+    "bytes": 43609,
+    "source": "openlibrary:12474938"
+  },
+  "ayu-060": {
+    "file": "/covers/ayu-060.jpg",
+    "bytes": 49400,
+    "source": "openlibrary:12621988"
+  },
+  "ayu-058": {
+    "file": "/covers/ayu-058.jpg",
+    "bytes": 74831,
+    "source": "openlibrary:14937760"
+  },
+  "ayu-061": {
+    "file": "/covers/ayu-061.jpg",
+    "bytes": 76349,
+    "source": "openlibrary:15266215"
+  },
+  "ayu-062": {
+    "file": "/covers/ayu-062.jpg",
+    "bytes": 32584,
+    "source": "openlibrary:12216503"
+  },
+  "ayu-064": {
+    "file": "/covers/ayu-064.jpg",
+    "bytes": 65200,
+    "source": "openlibrary:8775559"
+  },
+  "ayu-063": {
+    "file": "/covers/ayu-063.jpg",
+    "bytes": 22877,
+    "source": "openlibrary:5654516"
+  },
+  "ayu-065": {
+    "file": "/covers/ayu-065.jpg",
+    "bytes": 62625,
+    "source": "openlibrary:12622062"
+  },
+  "ayu-067": {
+    "file": "/covers/ayu-067.jpg",
+    "bytes": 37503,
+    "source": "openlibrary:12393037"
+  },
+  "ayu-068": {
+    "file": "/covers/ayu-068.jpg",
+    "bytes": 65500,
+    "source": "openlibrary:8236920"
+  },
+  "ayu-066": {
+    "file": "/covers/ayu-066.jpg",
+    "bytes": 57060,
+    "source": "openlibrary:13859660"
+  },
+  "ayu-069": {
+    "file": "/covers/ayu-069.jpg",
+    "bytes": 48826,
+    "source": "openlibrary:9009316"
+  },
+  "ayu-070": {
+    "file": "/covers/ayu-070.jpg",
+    "bytes": 52969,
+    "source": "openlibrary:36314"
+  },
+  "ayu-072": {
+    "file": "/covers/ayu-072.jpg",
+    "bytes": 35069,
+    "source": "openlibrary:6979680"
+  },
+  "ayu-071": {
+    "file": "/covers/ayu-071.jpg",
+    "bytes": 40887,
+    "source": "openlibrary:10618463"
+  },
+  "ayu-073": {
+    "file": "/covers/ayu-073.jpg",
+    "bytes": 65136,
+    "source": "openlibrary:12993656"
+  },
+  "ayu-075": {
+    "file": "/covers/ayu-075.jpg",
+    "bytes": 52669,
+    "source": "openlibrary:8231851"
+  },
+  "ayu-074": {
+    "file": "/covers/ayu-074.jpg",
+    "bytes": 40597,
+    "source": "openlibrary:8231823"
+  },
+  "ayu-076": {
+    "file": "/covers/ayu-076.jpg",
+    "bytes": 27575,
+    "source": "openlibrary:198120"
+  },
+  "ayu-078": {
+    "file": "/covers/ayu-078.jpg",
+    "bytes": 4203,
+    "source": "openlibrary:4849549"
+  },
+  "ayu-077": {
+    "file": "/covers/ayu-077.jpg",
+    "bytes": 40472,
+    "source": "openlibrary:14377522"
+  },
+  "ayu-079": {
+    "file": "/covers/ayu-079.jpg",
+    "bytes": 18793,
+    "source": "openlibrary:662232"
+  },
+  "ayu-080": {
+    "file": "/covers/ayu-080.jpg",
+    "bytes": 30642,
+    "source": "openlibrary:12726570"
+  },
+  "ayu-081": {
+    "file": "/covers/ayu-081.jpg",
+    "bytes": 28185,
+    "source": "openlibrary:120732"
+  },
+  "ayu-082": {
+    "file": "/covers/ayu-082.jpg",
+    "bytes": 55928,
+    "source": "openlibrary:9000447"
+  },
+  "ayu-083": {
+    "file": "/covers/ayu-083.jpg",
+    "bytes": 13140,
+    "source": "openlibrary:115288"
+  },
+  "ayu-084": {
+    "file": "/covers/ayu-084.jpg",
+    "bytes": 31429,
+    "source": "openlibrary:13759038"
+  },
+  "ayu-085": {
+    "file": "/covers/ayu-085.jpg",
+    "bytes": 23614,
+    "source": "openlibrary:10590366"
+  },
+  "ayu-086": {
+    "file": "/covers/ayu-086.jpg",
+    "bytes": 38709,
+    "source": "openlibrary:8231846"
+  },
+  "ayu-088": {
+    "file": "/covers/ayu-088.jpg",
+    "bytes": 51415,
+    "source": "openlibrary:15185412"
+  },
+  "ayu-087": {
+    "file": "/covers/ayu-087.jpg",
+    "bytes": 38668,
+    "source": "openlibrary:8292212"
+  },
+  "ayu-089": {
+    "file": "/covers/ayu-089.jpg",
+    "bytes": 41256,
+    "source": "openlibrary:15013644"
+  },
+  "ayu-090": {
+    "file": "/covers/ayu-090.jpg",
+    "bytes": 40781,
+    "source": "openlibrary:8261367"
+  },
+  "ayu-092": {
+    "file": "/covers/ayu-092.jpg",
+    "bytes": 57539,
+    "source": "openlibrary:15023290"
+  },
+  "ayu-091": {
+    "file": "/covers/ayu-091.jpg",
+    "bytes": 50512,
+    "source": "openlibrary:12816943"
+  },
+  "ayu-093": {
+    "file": "/covers/ayu-093.jpg",
+    "bytes": 79723,
+    "source": "openlibrary:8063264"
+  },
+  "ayu-096": {
+    "file": "/covers/ayu-096.jpg",
+    "bytes": 24914,
+    "source": "openlibrary:15079464"
+  },
+  "ayu-094": {
+    "file": "/covers/ayu-094.jpg",
+    "bytes": 21326,
+    "source": "openlibrary:11172296"
+  },
+  "ayu-097": {
+    "file": "/covers/ayu-097.jpg",
+    "bytes": 30185,
+    "source": "openlibrary:8359565"
+  },
+  "ayu-095": {
+    "file": "/covers/ayu-095.jpg",
+    "bytes": 44521,
+    "source": "openlibrary:8237041"
+  },
+  "ayu-098": {
+    "file": "/covers/ayu-098.jpg",
+    "bytes": 61378,
+    "source": "openlibrary:10817535"
+  },
+  "ayu-100": {
+    "file": "/covers/ayu-100.jpg",
+    "bytes": 18830,
+    "source": "openlibrary:10420110"
+  },
+  "ayu-099": {
+    "file": "/covers/ayu-099.jpg",
+    "bytes": 47991,
+    "source": "openlibrary:13335427"
+  }
+}

@@ -5,6 +5,7 @@ import {
   fetchPublicDomainBooks,
   getFallbackBooks,
 } from "./gutendex";
+import { books as localBooks } from "./books";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -23,9 +24,20 @@ describe("public-domain book catalog", () => {
           book.title &&
           book.author !== "Unknown author" &&
           book.genre &&
-          book.posterUrl.endsWith(".jpg") &&
+          book.posterUrl.startsWith("/covers/") &&
           book.fullText?.url.endsWith(".txt") &&
-          book.coverUrls.length > 0,
+          book.coverUrls[0] === book.posterUrl,
+      ),
+    ).toBe(true);
+  });
+
+  it("uses a local JPEG cover first for the legacy local catalog", () => {
+    expect(localBooks.length).toBeGreaterThanOrEqual(100);
+    expect(
+      localBooks.every(
+        (book) =>
+          book.posterUrl.startsWith("/covers/") &&
+          book.coverUrls[0] === book.posterUrl,
       ),
     ).toBe(true);
   });
@@ -100,10 +112,17 @@ describe("public-domain book catalog", () => {
     expect(books.some((book) => book.id === "900001")).toBe(true);
     expect(books.some((book) => book.id === "900002")).toBe(false);
     expect(books.every((book) => book.copyright === false)).toBe(true);
-    expect(books.find((book) => book.id === "900001").posterUrl).toBe("https://example.test/public.jpg");
-    expect(books.find((book) => book.id === "900003").coverUrls).toEqual([
-      "https://www.gutenberg.org/cache/epub/900003/pg900003.cover.medium.jpg",
-    ]);
+    const coverUrls = books.find((book) => book.id === "900001").coverUrls;
+    expect(coverUrls[0]).toBe("/covers/900001.jpg");
+    expect(coverUrls[1]).toBe("/covers/900001.svg");
+    expect(coverUrls[2]).toMatch(/^data:image\/svg\+xml,/);
+    const fallbackCoverUrls = books.find((book) => book.id === "900003").coverUrls;
+    expect(fallbackCoverUrls[0]).toBe("/covers/900003.jpg");
+    expect(fallbackCoverUrls[1]).toBe("/covers/900003.svg");
+    expect(fallbackCoverUrls[2]).toMatch(/^data:image\/svg\+xml,/);
+    expect(books.every((book) => book.coverUrls.every((url) =>
+      url.startsWith("/covers/") || url.startsWith("data:image/svg+xml,"),
+    ))).toBe(true);
     expect(books.find((book) => book.id === "900004").fullText.url).toBe("https://example.test/ascii.txt");
     expect(books.find((book) => book.id === "900005").fullText.url).toBe(
       "https://www.gutenberg.org/cache/epub/900005/pg900005.txt",

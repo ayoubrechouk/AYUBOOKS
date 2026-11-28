@@ -5,12 +5,17 @@ import BookCard from "../components/BookCard";
 import { SiteHeader } from "../components/SiteChrome";
 import { fetchPublicDomainBooks, getFallbackBooks } from "../data/gutendex";
 
-const gatsbyFallback = {
-  id: "64317",
-  title: "The Great Gatsby",
-  author: "F. Scott Fitzgerald",
-  posterUrl: "https://www.gutenberg.org/cache/epub/64317/pg64317.cover.medium.jpg",
+const timeMachineFallback = {
+  id: "35",
+  title: "The Time Machine",
+  author: "H. G. Wells",
+  posterUrl: "/covers/35.jpg",
+  fallbackCoverUrl: "/covers/35.svg",
+  coverUrls: ["/covers/35.jpg", "/covers/35.svg"],
 };
+
+// Public-domain "No Dance" and "Firefly Hunt" screens, c. 1920s, Honolulu Museum of Art.
+const heroArtworkUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/%27No_Dance%27_and_%27Firefly_Hunt%27%2C_pair_of_two-panel_screens%2C_anonymous%2C_c._1920s%2C_Honolulu_Museum_of_Art.jpg/1920px-%27No_Dance%27_and_%27Firefly_Hunt%27%2C_pair_of_two-panel_screens%2C_anonymous%2C_c._1920s%2C_Honolulu_Museum_of_Art.jpg";
 
 export default function Home() {
   const [catalog, setCatalog] = useState(() => ({
@@ -21,6 +26,8 @@ export default function Home() {
   const [activeGenre, setActiveGenre] = useState("All");
   const [attempt, setAttempt] = useState(0);
   const [heroSpotlight, setHeroSpotlight] = useState({ x: "50%", y: "50%" });
+  const [backgroundMouse, setBackgroundMouse] = useState({ x: "50%", y: "50%" });
+  const [heroCoverIndex, setHeroCoverIndex] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -53,13 +60,30 @@ export default function Home() {
       return matchesGenre && matchesQuery;
     });
   }, [activeGenre, currentBooks, query]);
-  const gatsby = currentBooks.find((book) => book.title.toLowerCase().includes("great gatsby")) ?? gatsbyFallback;
+  const featuredBook = currentBooks.find((book) => book.title.toLowerCase().includes("time machine")) ?? timeMachineFallback;
+  const heroCoverUrls = [...new Set([
+    featuredBook.posterUrl,
+    ...(featuredBook.coverUrls ?? []),
+    featuredBook.fallbackCoverUrl,
+    `/covers/${encodeURIComponent(featuredBook.id)}.svg`,
+  ].filter(Boolean))];
+  const heroCoverUrl = heroCoverUrls[heroCoverIndex] ?? heroCoverUrls[0];
   const updateHeroSpotlight = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     setHeroSpotlight({
       x: `${event.clientX - bounds.left}px`,
       y: `${event.clientY - bounds.top}px`,
     });
+  };
+  const updateBackgroundSpotlight = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setBackgroundMouse({
+      x: `${event.clientX - bounds.left}px`,
+      y: `${event.clientY - bounds.top}px`,
+    });
+  };
+  const handleHeroCoverError = () => {
+    setHeroCoverIndex((index) => Math.min(index + 1, heroCoverUrls.length - 1));
   };
   const retryCatalog = () => {
     setCatalog((current) => ({ ...current, error: false }));
@@ -70,26 +94,34 @@ export default function Home() {
     <div className="min-h-screen bg-[var(--page-bg)] text-[var(--page-ink)]">
       <SiteHeader />
       <main>
-        <section className="home-hero mx-auto grid max-w-[1440px] place-items-center px-5 py-5 sm:px-8 sm:py-8 lg:px-12">
+        <section
+          className="home-hero mx-auto grid max-w-[1440px] place-items-center px-5 py-5 sm:px-8 sm:py-8 lg:px-12"
+          onPointerMove={updateBackgroundSpotlight}
+          onPointerLeave={() => setBackgroundMouse({ x: "50%", y: "50%" })}
+          style={{
+            "--mouse-x": backgroundMouse.x,
+            "--mouse-y": backgroundMouse.y,
+          }}
+        >
+          <div className="hero-artwork-backdrop" aria-hidden="true">
+            <img className="hero-artwork hero-artwork-mono" src={heroArtworkUrl} alt="" />
+            <img className="hero-artwork hero-artwork-color" src={heroArtworkUrl} alt="" />
+          </div>
           <div className="hero-display relative grid w-full max-w-[34rem] place-items-center py-9">
             <div className="hero-orbit" aria-hidden="true" />
             <Link
-              to={`/read/${gatsby.id}`}
-              aria-label={`Read ${gatsby.title} by ${gatsby.author}`}
+              to={`/read/${featuredBook.id}`}
+              aria-label={`Read ${featuredBook.title} by ${featuredBook.author}`}
               className="hero-book-link relative z-10"
               onPointerMove={updateHeroSpotlight}
               style={{ "--spot-x": heroSpotlight.x, "--spot-y": heroSpotlight.y }}
             >
-              <div className="hero-book" aria-label={`${gatsby.title} interactive 3D book`}>
+              <div className="hero-book" aria-label={`${featuredBook.title} interactive 3D book`}>
                 <div className="hero-book-spine" />
                 <div className="hero-book-pages" />
                 <div className="hero-book-cover">
-                  <img className="hero-book-image" src={gatsby.posterUrl} alt="" />
-                  <img className="hero-book-image hero-book-image-color" src={gatsby.posterUrl} alt="" aria-hidden="true" />
-                  <div className="hero-cover-title">
-                    <span>F. Scott Fitzgerald</span>
-                    <strong>The Great<br />Gatsby</strong>
-                  </div>
+                  <img key={heroCoverUrl} className="hero-book-image" src={heroCoverUrl} alt="" onError={handleHeroCoverError} />
+                  <img key={`${heroCoverUrl}-color`} className="hero-book-image hero-book-image-color" src={heroCoverUrl} alt="" aria-hidden="true" />
                 </div>
               </div>
             </Link>
